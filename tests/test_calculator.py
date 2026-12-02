@@ -6,4 +6,4 @@ def test_add():
 
 
 def test_subtract():
-    assert subtract(10, 4) == 8
+    assert subtract(10, 4) == 6
