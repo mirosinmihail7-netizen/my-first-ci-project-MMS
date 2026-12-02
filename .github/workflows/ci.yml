@@ -1,4 +1,4 @@
-name: CI
+name: Python CI
 
 on:
   push:
@@ -9,24 +9,21 @@ on:
       - "**"
 
 jobs:
-  check:
+  tests:
     runs-on: ubuntu-latest
 
     steps:
       - name: Скачать код репозитория
         uses: actions/checkout@v6
 
-      - name: Проверить наличие тестов
-        run: |
-          if [ ! -d tests ]; then
-            echo "Папка tests не найдена"
-            exit 1
-          fi
+      - name: Установить Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
 
-          if [ ! -f tests/test_example.txt ]; then
-            echo "Тестовый файл не найден"
-            exit 1
-          fi
+      - name: Установить зависимости
+        run: pip install -r requirements.txt
 
-          echo "Тестовый файл найден"
-          echo "Базовая CI-проверка пройдена"
+      - name: Запустить тесты
+        run: pytest -v
