@@ -16,7 +16,17 @@ jobs:
       - name: Скачать код репозитория
         uses: actions/checkout@v6
 
-      - name: Проверить CI
+      - name: Проверить наличие тестов
         run: |
-          echo "CI настроен и работает"
-          echo "Репозиторий: $GITHUB_REPOSITORY"
+          if [ ! -d tests ]; then
+            echo "Папка tests не найдена"
+            exit 1
+          fi
+
+          if [ ! -f tests/test_example.txt ]; then
+            echo "Тестовый файл не найден"
+            exit 1
+          fi
+
+          echo "Тестовый файл найден"
+          echo "Базовая CI-проверка пройдена"
